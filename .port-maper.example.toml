@@ -1,0 +1,22 @@
+# PORT-MAPER example policy. Copy to a project-specific path and pass it with:
+#   port-maper config show --config path/to/port-maper.toml
+#
+# Configuration may become stricter, but critical safety guards cannot be disabled.
+
+[scan]
+# Custom ignores are added to the mandatory built-in ignore set.
+ignore_directories = ["private-notes", "generated-reports"]
+
+# These lists narrow the compiled allowlists; unsupported extensions are rejected.
+allowed_text_extensions = [".md", ".rst", ".toml", ".txt", ".yaml", ".yml"]
+allowed_image_extensions = [".jpeg", ".jpg", ".png", ".webp"]
+
+# Compiled hard maxima: 2 MiB, depth 32, and 1,000 projects.
+max_file_size_bytes = 1048576
+max_depth = 8
+max_projects = 250
+
+# Fail-closed invariants. Unsafe values fail validation.
+follow_symlinks = false
+secret_detection_enabled = true
+enforce_root_boundary = true
