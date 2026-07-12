@@ -2,7 +2,7 @@
 
 PORT-MAPER is a privacy-first portfolio evidence mapper for unconventional builders. It is being designed to inventory explicitly selected local projects, preserve provenance for extracted facts, require human publication decisions, and render an approved static portfolio.
 
-The project is pre-alpha. Milestone 0 provides only the installable CLI foundation; scanning and rendering are not implemented yet.
+The project is pre-alpha. Milestones 0 and 1 provide the installable CLI foundation, fail-closed configuration, and versioned manifest contracts. Filesystem traversal, repository scanning, rendering, and publishing are not implemented yet.
 
 ## Development environment
 
@@ -14,6 +14,17 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -e '.[dev]'
 ```
+
+## Configuration contract
+
+Inspect the compiled fail-closed defaults or a project policy without scanning anything:
+
+```bash
+.venv/bin/port-maper config show
+.venv/bin/port-maper config show --config .port-maper.example.toml
+```
+
+Critical guards cannot be disabled, extension allowlists can only be narrowed, limits cannot exceed compiled hard maxima, and malformed or oversized policy files fail closed. See `docs/privacy-threat-model.md` and `docs/manifest-schema.md`.
 
 ## Verification
 

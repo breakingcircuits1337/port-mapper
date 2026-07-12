@@ -30,7 +30,7 @@ Source plan: `.hermes/plans/2026-07-12_125950-port-maper-implementation.md`
 - [x] CLI/package names: `port-maper` and `port_maper`.
 - [x] Initial license: Apache-2.0.
 - [x] Private-project policy for v0.1.0: exclude entirely.
-- [-] Select a small curated directory before the first real-world scan; not required for Milestone 0.
+- [-] Select a small curated directory before the first real-world scan; not required before Milestone 3.
 
 ## Milestone 0 — Project foundation
 
@@ -46,16 +46,18 @@ Source plan: `.hermes/plans/2026-07-12_125950-port-maper-implementation.md`
 
 ## Milestone 1 — Privacy and data contracts
 
-- [ ] Define bounded scanner configuration and safe defaults.
-- [ ] Ignore `.git`, virtual environments, dependency trees, build outputs, caches, and `.port-maper`.
-- [ ] Disable symlink following by default.
-- [ ] Add file-size, depth, extension, and total-project limits.
-- [ ] Write `docs/privacy-threat-model.md`.
-- [ ] Define `ProjectManifest` schema version `1.0`.
-- [ ] Define evidence, warning, classification, score, and review-decision models.
-- [ ] Require evidence IDs or `needs_review` on renderable claims.
-- [ ] Add JSON round-trip and invalid-reference tests.
-- [ ] Verify typed config and schema tests.
+- [x] Define bounded scanner configuration and safe defaults.
+- [x] Ignore `.git`, virtual environments, dependency trees, build outputs, caches, and `.port-maper`.
+- [x] Disable symlink following by default.
+- [x] Add file-size, depth, extension, and total-project limits.
+- [x] Write `docs/privacy-threat-model.md`.
+- [x] Define `ProjectManifest` schema version `1.0`.
+- [x] Define evidence, warning, classification, score, and review-decision models.
+- [x] Require evidence IDs or `needs_review` on renderable claims.
+- [x] Add JSON round-trip and invalid-reference tests.
+- [x] Verify typed config and schema tests.
+- [x] Commit: `feat: add bounded scanner configuration`.
+- [x] Commit: `feat: define project manifest schema`.
 
 ## Milestone 2 — Safe local discovery
 
@@ -174,15 +176,16 @@ Source plan: `.hermes/plans/2026-07-12_125950-port-maper-implementation.md`
 
 ## Next implementation lane
 
-Milestone 0 is complete. The next bounded lane is Milestone 1: privacy configuration and versioned data contracts.
+Milestone 1 is complete. The next bounded lane is Milestone 2: safe local discovery against fixtures only.
 
-1. Implement Milestone 1 only using TDD.
-2. Add bounded scanner configuration, safe defaults, the privacy threat model, and the `ProjectManifest` schema.
-3. Verify unit tests, full tests, Ruff, formatting, and mypy.
-4. Stop before local traversal, repository scanning, GitHub access, rendering, deployment, or publishing.
+1. Implement Milestone 2 only using TDD.
+2. Add layered ignore support, resolved-path containment, symlink/unreadable-path fixtures, and explainable project-root detection.
+3. Use only synthetic fixture trees; do not scan a curated or real repository yet.
+4. Verify unit tests, full tests, Ruff, formatting, mypy, and deterministic discovery output.
+5. Stop before metadata extraction, real-world scans, GitHub access, rendering, deployment, or publishing.
 
 Copy-paste kickoff prompt:
 
 ```text
-Read port-maper.md, TODO.md, and .hermes/plans/2026-07-12_125950-port-maper-implementation.md. Implement Milestone 1 only using the project-local .venv and no Docker. Add bounded typed configuration, safe defaults, docs/privacy-threat-model.md, the versioned ProjectManifest/evidence models, and their unit tests. Do not implement traversal, scan any real repositories, add GitHub access, render a site, deploy, publish, or proceed to Milestone 2. Run and report the exact pytest, Ruff, formatting, and mypy results before stopping.
+Read port-maper.md, TODO.md, and .hermes/plans/2026-07-12_125950-port-maper-implementation.md. Implement Milestone 2 only using the project-local .venv and no Docker. Use TDD and synthetic fixtures to add layered .gitignore/.port-maper-ignore handling, resolved-path containment, symlink and unreadable-path safety, and explainable deterministic project-root detection. Do not scan any curated or real repository, extract project metadata, add GitHub access, render a site, deploy, publish, or proceed to Milestone 3. Run and report the exact pytest, Ruff, formatting, mypy, and deterministic-output results before stopping.
 ```
