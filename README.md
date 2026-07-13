@@ -2,7 +2,7 @@
 
 PORT-MAPER is a privacy-first portfolio evidence mapper for unconventional builders. It is being designed to inventory explicitly selected local projects, preserve provenance for extracted facts, require human publication decisions, and render an approved static portfolio.
 
-The project is pre-alpha. Milestones 0 and 1 provide the installable CLI foundation, fail-closed configuration, and versioned manifest contracts. Filesystem traversal, repository scanning, rendering, and publishing are not implemented yet.
+The project is pre-alpha. Milestones 0 and 1 provide the installable CLI foundation, fail-closed configuration, and versioned manifest contracts. The completed first half of Milestone 2 adds fixture-tested path containment, layered ignore handling, and explainable project-root detection as library primitives. Metadata extraction, filesystem scan commands, rendering, deployment, and publishing are not implemented.
 
 ## Development environment
 

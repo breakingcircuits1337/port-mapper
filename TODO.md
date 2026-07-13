@@ -61,12 +61,14 @@ Source plan: `.hermes/plans/2026-07-12_125950-port-maper-implementation.md`
 
 ## Milestone 2 — Safe local discovery
 
-- [ ] Implement `.gitignore` and `.port-maper-ignore` support.
-- [ ] Enforce resolved-path containment before reads.
-- [ ] Add fixtures for symlink escape, unreadable paths, and nested ignores.
-- [ ] Implement explainable project-root detection.
-- [ ] Add Python, Node, Rust, static HTML, docs-only, and unknown fixtures.
-- [ ] Prevent generated/dependency directories from becoming projects.
+- [x] Implement `.gitignore` and `.port-maper-ignore` support.
+- [x] Enforce resolved-path containment before reads.
+- [x] Add fixtures for symlink escape, unreadable paths, and nested ignores.
+- [x] Implement explainable project-root detection.
+- [x] Add Python, Node, Rust, static HTML, docs-only, and unknown fixtures.
+- [x] Prevent generated/dependency directories from becoming projects.
+- [x] Commit: `feat: enforce scanner path boundaries`.
+- [x] Commit: `feat: detect local project roots`.
 - [ ] Implement bounded README, license, test, docs, technology, and image-candidate extraction.
 - [ ] Reject or truncate oversized and malformed files safely.
 - [ ] Detect common secret signatures and store redacted match metadata only.
@@ -176,16 +178,17 @@ Source plan: `.hermes/plans/2026-07-12_125950-port-maper-implementation.md`
 
 ## Next implementation lane
 
-Milestone 1 is complete. The next bounded lane is Milestone 2: safe local discovery against fixtures only.
+Milestone 2 Tasks 4–5 are complete. The next bounded lane is Task 6: fixture-only evidence extraction.
 
-1. Implement Milestone 2 only using TDD.
-2. Add layered ignore support, resolved-path containment, symlink/unreadable-path fixtures, and explainable project-root detection.
-3. Use only synthetic fixture trees; do not scan a curated or real repository yet.
-4. Verify unit tests, full tests, Ruff, formatting, mypy, and deterministic discovery output.
-5. Stop before metadata extraction, real-world scans, GitHub access, rendering, deployment, or publishing.
+1. Implement Task 6 only using TDD.
+2. Extract bounded README excerpts, license/test/docs presence, technology markers, directory counts, and image candidate metadata from synthetic fixture projects.
+3. Reject or truncate oversized and malformed files safely, and store only redacted secret-signature metadata.
+4. Reuse descriptor-anchored path safety and layered ignore decisions before every read.
+5. Verify focused tests, full tests, Ruff, formatting, mypy, bounded outputs, and unchanged fixture snapshots.
+6. Stop before the `scan-local` command, any curated or real repository scan, GitHub access, rendering, deployment, or publishing.
 
 Copy-paste kickoff prompt:
 
 ```text
-Read port-maper.md, TODO.md, and .hermes/plans/2026-07-12_125950-port-maper-implementation.md. Implement Milestone 2 only using the project-local .venv and no Docker. Use TDD and synthetic fixtures to add layered .gitignore/.port-maper-ignore handling, resolved-path containment, symlink and unreadable-path safety, and explainable deterministic project-root detection. Do not scan any curated or real repository, extract project metadata, add GitHub access, render a site, deploy, publish, or proceed to Milestone 3. Run and report the exact pytest, Ruff, formatting, mypy, and deterministic-output results before stopping.
+Read port-maper.md, TODO.md, and .hermes/plans/2026-07-12_125950-port-maper-implementation.md. Implement Task 6 only using the project-local .venv and no Docker. Use TDD and synthetic fixtures to add bounded evidence extraction for README excerpts, license/test/docs presence, technology markers, directory counts, and image candidate metadata. Reuse descriptor-anchored path safety before every read; reject or truncate malformed and oversized files safely; store only redacted secret-signature metadata. Do not add the scan-local command, scan any curated or real repository, access GitHub, render, deploy, publish, or proceed to Task 7. Run and report the exact focused/full pytest, Ruff, formatting, mypy, bounded-output, and fixture-snapshot results before stopping.
 ```
