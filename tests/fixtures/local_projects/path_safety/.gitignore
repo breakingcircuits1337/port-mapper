@@ -1,0 +1,4 @@
+ignored-by-git/
+*.tmp
+!keep.tmp
+!private/
